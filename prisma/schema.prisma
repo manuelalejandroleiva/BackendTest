@@ -9,3 +9,15 @@ datasource db {
   provider = "sqlite"
   url      = env("DATABASE_URL")
 }
+
+
+
+model Tarea {
+  id          Int      @id @default(autoincrement())
+  titulo      String
+  estado      String   @default("pendiente")
+  responsable String
+  creadoEn    DateTime @default(now()) @map("creado_en")
+
+  @@map("tareas")
+}
