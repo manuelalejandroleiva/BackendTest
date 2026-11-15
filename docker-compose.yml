@@ -6,17 +6,16 @@ services:
     container_name: api_tareas
     ports:
       # Mapea el puerto 3005 de tu PC al 3000 del contenedor
-      # (Si quieres usar el 3000, cambia esto a "3000:3000")
       - "3005:3000"
     environment:
       - NODE_ENV=development
       - PORT=3000
       - DATABASE_URL=file:./dev.db
     volumes:
-      # 1. Monta tu cÛdigo para desarrollo en vivo (opcional)
+      # 1. Monta tu c√≥digo para desarrollo en vivo
       - .:/app
       # 2. Evita que tu node_modules local sobrescriba el del contenedor
       - /app/node_modules
-      # 3. PERSISTENCIA DE SQLITE: Guarda la BD en tu m·quina local
+      # 3. Persistencia de SQLite: Guarda la BD en tu m√°quina local
       - ./prisma:/app/prisma
     restart: unless-stopped

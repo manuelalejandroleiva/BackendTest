@@ -5,7 +5,7 @@ const options = {
   definition: {
     openapi: '3.0.0',
     info: { title: 'API Tareas', version: '1.0.0', description: 'API REST con Prisma + SQLite' },
-    servers: [{ url: 'http://172.19.15.148:3005' }], // <-- Usa tu IP y puerto real aquí
+    servers: [{ url: 'http://localhost:3005' }], // <-- Usa tu IP y puerto real aquí
     components: {
       schemas: {
         Tarea: {
