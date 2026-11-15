@@ -31,8 +31,8 @@ async function actualizar(req, res) {
     const tarea = await service.actualizar(Number(req.params.id), req.body);
     res.json(tarea);
   } catch (e) {
-    if (e.code === 'P2025') return res.status(404).json({ error: 'Task not found' });
-    throw e;
+    return res.status(404).json({ error: 'Task not found' });
+    
   }
 }
 
@@ -45,8 +45,8 @@ async function cambiarEstado(req, res) {
     const tarea = await service.cambiarEstado(Number(req.params.id), estado);
     res.json(tarea);
   } catch (e) {
-    if (e.code === 'P2025') return res.status(404).json({ error: 'Task not found' });
-    throw e;
+     return res.status(404).json({ error: 'Task not found' });
+    
   }
 }
 
@@ -56,8 +56,8 @@ async function eliminar(req, res) {
     await service.eliminar(Number(req.params.id));
     res.status(204).send();
   } catch (e) {
-    if (e.code === 'P2025') return res.status(404).json({ error: 'Task not found' });
-    throw e;
+    return res.status(404).json({ error: 'Task not found' });
+    
   }
 }
 
