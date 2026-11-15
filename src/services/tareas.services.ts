@@ -1,17 +1,19 @@
-const prisma = require('../config/prisma');
+import prisma from '../config/prisma';
+import { Tarea } from '@prisma/client';
+import { CrearTareaDTO, ActualizarTareaDTO, EstadoTarea } from '../types/tareas.types';
 
-async function listar(estado) {
+export async function listar(estado?: string): Promise<Tarea[]> {
   return prisma.tarea.findMany({
     where: estado ? { estado } : {},
     orderBy: { id: 'desc' },
   });
 }
 
-async function buscarPorId(id) {
+export async function buscarPorId(id: number): Promise<Tarea | null> {
   return prisma.tarea.findUnique({ where: { id } });
 }
 
-async function crear(data) {
+export async function crear(data: CrearTareaDTO): Promise<Tarea> {
   return prisma.tarea.create({
     data: {
       titulo: data.titulo.trim(),
@@ -21,7 +23,7 @@ async function crear(data) {
   });
 }
 
-async function actualizar(id, data) {
+export async function actualizar(id: number, data: ActualizarTareaDTO): Promise<Tarea> {
   return prisma.tarea.update({
     where: { id },
     data: {
@@ -32,12 +34,10 @@ async function actualizar(id, data) {
   });
 }
 
-async function cambiarEstado(id, estado) {
+export async function cambiarEstado(id: number, estado: EstadoTarea): Promise<Tarea> {
   return prisma.tarea.update({ where: { id }, data: { estado } });
 }
 
-async function eliminar(id) {
+export async function eliminar(id: number): Promise<Tarea> {
   return prisma.tarea.delete({ where: { id } });
 }
-
-module.exports = { listar, buscarPorId, crear, actualizar, cambiarEstado, eliminar };

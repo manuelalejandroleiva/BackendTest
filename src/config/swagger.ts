@@ -1,11 +1,10 @@
-const swaggerJsdoc = require('swagger-jsdoc');
-const path = require('path'); // <-- IMPORTANTE: Importar path
+import swaggerJsdoc from 'swagger-jsdoc';
 
-const options = {
+const options: swaggerJsdoc.Options = {
   definition: {
     openapi: '3.0.0',
-    info: { title: 'API Tareas', version: '1.0.0', description: 'API REST con Prisma + SQLite' },
-    servers: [{ url: 'http://localhost:3005' }], // <-- Usa tu IP y puerto real aquí
+    info: { title: 'API Tareas', version: '1.0.0', description: 'API REST con TypeScript + Prisma + SQLite' },
+    servers: [{ url: 'http://localhost:3000' }],
     components: {
       schemas: {
         Tarea: {
@@ -13,17 +12,17 @@ const options = {
           properties: {
             id: { type: 'integer', example: 1 },
             titulo: { type: 'string', example: 'Arreglar Squid' },
-            estado: { type: 'string', enum: ['pendiente','en curso','hecha'] },
+            estado: { type: 'string', enum: ['pendiente', 'en curso', 'hecha'] },
             responsable: { type: 'string', example: 'Juan' },
             creadoEn: { type: 'string' }
           }
         },
         TareaInput: {
           type: 'object',
-          required: ['titulo','responsable'],
+          required: ['titulo', 'responsable'],
           properties: {
             titulo: { type: 'string', example: 'Arreglar Squid' },
-            estado: { type: 'string', enum: ['pendiente','en curso','hecha'] },
+            estado: { type: 'string', enum: ['pendiente', 'en curso', 'hecha'] },
             responsable: { type: 'string', example: 'Juan' }
           }
         },
@@ -31,7 +30,7 @@ const options = {
           type: 'object',
           required: ['estado'],
           properties: {
-            estado: { type: 'string', enum: ['pendiente','en curso','hecha'] }
+            estado: { type: 'string', enum: ['pendiente', 'en curso', 'hecha'] }
           }
         },
         Error: {
@@ -44,8 +43,7 @@ const options = {
       }
     }
   },
-  // LA SOLUCIÓN ESTÁ AQUÍ: Usar path.join(__dirname, 'routes/*.js')
-  apis: [path.join(__dirname, 'routes/*.js')], 
+  apis: ['./src/routes/*.ts'],
 };
 
-module.exports = swaggerJsdoc(options);
+export default swaggerJsdoc(options);
