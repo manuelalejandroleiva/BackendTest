@@ -1,5 +1,7 @@
 import { Router } from 'express';
 import * as ctrl from '../controller/tareas.controller';
+import { requiredPermitssion } from '../middleware/permission';
+import { Resources } from '../constant/constant';
 
 const router = Router();
 
@@ -52,7 +54,7 @@ router.get('/:id', ctrl.obtener);
  *       201: { description: Creada }
  *       400: { description: Datos inválidos }
  */
-router.post('/', ctrl.crear);
+router.post('/',requiredPermitssion(Resources.TASK,'WRITE'), ctrl.crear);
 
 /**
  * @swagger

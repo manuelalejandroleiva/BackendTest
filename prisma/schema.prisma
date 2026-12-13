@@ -22,3 +22,32 @@ model Tarea {
 
   @@map("tareas")
 }
+
+
+
+enum PermissionLevel{
+  NONE
+  READ_ONLY
+  WRITE
+  FUll_CONTROL
+}
+
+
+model User{
+  id    String       @id @default(cuid())
+  email String    @unique
+  name  String?   
+  permissions Permission[]
+  
+}
+model Permission{
+
+  id    String       @id @default(cuid()) 
+  resource String 
+  level PermissionLevel @default(NONE)
+
+  userId String 
+  user    User  @relation(fields:[userId], references:[id], onDelete:Cascade)
+  @@unique([userId,resource])
+
+}
